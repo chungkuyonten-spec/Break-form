@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Breakup Agreement</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 80px; }
+    input { padding: 10px; margin: 8px; width: 200px; }
+    button { padding: 10px 20px; }
+    #msg { margin-top: 20px; color: red; }
+  </style>
+</head>
+<body>
+
+<h2>Breakup Agreement Form</h2>
+
+<input id="name1" placeholder="Your Name">
+<br>
+<input id="name2" placeholder="Partner Name">
+<br>
+<button onclick="check()">Agree & Submit</button>
+
+<p id="msg"></p>
+
+<script>
+function validName(name){
+  return /^[A-Za-z ]{2,30}$/.test(name);
+}
+
+function check(){
+  let n1 = document.getElementById("name1").value.trim();
+  let n2 = document.getElementById("name2").value.trim();
+
+  if(!validName(n1) || !validName(n2)){
+    document.getElementById("msg").innerText =
+    "Only real names allowed (letters only, no numbers/symbols).";
+    return;
+  }
+
+  document.body.innerHTML = `
+    <h1>Agreement Complete</h1>
+    <p>${n1} and ${n2} have mutually agreed to end the relationship.</p>
+    <p>Signed digitally ✔️</p>
+  `;
+}
+</script>
+
+</body>
+</html>
